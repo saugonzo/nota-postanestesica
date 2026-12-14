@@ -331,12 +331,12 @@
 
     function parrafoSed() {
       const f = [];
-      if (t("web_sed_farmacos")) f.push("Se administra sedación complementaria con " + t("web_sed_farmacos").replace(/\s*\n+\s*/g, "; "));
-      const prof = pick([["web_sed_profundidad_minima", "mínima"], ["web_sed_profundidad_moderada", "moderada"], ["web_sed_profundidad_profunda", "profunda"]]);
+      if (t("ssedacion_complementaria_del__farmacos_de_sedacion_y_analg")) f.push("Se administra sedación complementaria con " + t("ssedacion_complementaria_del__farmacos_de_sedacion_y_analg").replace(/\s*\n+\s*/g, "; "));
+      const prof = pick([["ssedacion_complementaria_del__profundidad_maxima_asa_minima", "mínima"], ["ssedacion_complementaria_del__profundidad_maxima_asa_moderada", "moderada"], ["ssedacion_complementaria_del__profundidad_maxima_asa_profunda", "profunda"]]);
       if (prof.length) f.push("Profundidad máxima de sedación (ASA): " + prof.join("/"));
-      if (c("web_sed_via_aerea_ninguno")) f.push("Sin soporte de vía aérea");
-      const va = pick([["web_sed_via_aerea_canula", "cánula oro o nasofaríngea"], ["web_sed_via_aerea_alto_flujo", "oxígeno por puntas nasales de alto flujo"],
-        ["web_sed_via_aerea_mascarilla", "ventilación asistida con mascarilla"]]);
+      if (c("ssedacion_complementaria_del__via_aerea_ninguno")) f.push("Sin soporte de vía aérea");
+      const va = pick([["ssedacion_complementaria_del__via_aerea_canula_oro_nasofaringea", "cánula oro o nasofaríngea"], ["ssedacion_complementaria_del__via_aerea_alto_flujo", "oxígeno por puntas nasales de alto flujo"],
+        ["ssedacion_complementaria_del__via_aerea_ventilacion_con_mascarilla", "ventilación asistida con mascarilla"]]);
       if (va.length) f.push("Soporte de vía aérea con " + y(va));
       return frases(...f);
     }

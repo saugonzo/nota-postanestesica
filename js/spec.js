@@ -1482,12 +1482,7 @@ window.SPEC = [
  {
   "t": "sub",
   "title": "Sedación complementaria del bloqueo neuroaxial o periférico (llenar si aplica)",
-  "key": "SED",
-  "web": true
- },
- {
-  "t": "note",
-  "text": "Apartado de la página web: se incluye en la narrativa, pero el PDF rellenable no tiene estos campos."
+  "key": "SED"
  },
  {
   "t": "row",
@@ -1497,8 +1492,7 @@ window.SPEC = [
     "label": "Fármacos de sedación y analgesia con dosis (bolos o infusión)",
     "w": 1,
     "lines": 2,
-    "name": "web_sed_farmacos",
-    "web": true
+    "name": "ssedacion_complementaria_del__farmacos_de_sedacion_y_analg"
    }
   ]
  },
@@ -1512,18 +1506,15 @@ window.SPEC = [
     "opts": [
      {
       "label": "Mínima",
-      "name": "web_sed_profundidad_minima",
-      "web": true
+      "name": "ssedacion_complementaria_del__profundidad_maxima_asa_minima"
      },
      {
       "label": "Moderada",
-      "name": "web_sed_profundidad_moderada",
-      "web": true
+      "name": "ssedacion_complementaria_del__profundidad_maxima_asa_moderada"
      },
      {
       "label": "Profunda",
-      "name": "web_sed_profundidad_profunda",
-      "web": true
+      "name": "ssedacion_complementaria_del__profundidad_maxima_asa_profunda"
      }
     ]
    },
@@ -1534,23 +1525,19 @@ window.SPEC = [
     "opts": [
      {
       "label": "Ninguno",
-      "name": "web_sed_via_aerea_ninguno",
-      "web": true
+      "name": "ssedacion_complementaria_del__via_aerea_ninguno"
      },
      {
       "label": "Cánula oro/nasofaríngea",
-      "name": "web_sed_via_aerea_canula",
-      "web": true
+      "name": "ssedacion_complementaria_del__via_aerea_canula_oro_nasofaringea"
      },
      {
       "label": "Alto flujo",
-      "name": "web_sed_via_aerea_alto_flujo",
-      "web": true
+      "name": "ssedacion_complementaria_del__via_aerea_alto_flujo"
      },
      {
       "label": "Ventilación con mascarilla",
-      "name": "web_sed_via_aerea_mascarilla",
-      "web": true
+      "name": "ssedacion_complementaria_del__via_aerea_ventilacion_con_mascarilla"
      }
     ]
    }

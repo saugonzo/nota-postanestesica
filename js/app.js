@@ -10,7 +10,7 @@
   window.CAMPOS = CAMPOS;
 
   // Grupos de casillas que solo admiten una opción (se comportan como opción única).
-  const EXCLUSIVOS = ["web_sed_profundidad_", "s1_sexo_", "s2_tipo_", "s2_atencion_", "s2_isquemia_por_torniquete_", "s3_o2_suplementario_sin_anestes_",
+  const EXCLUSIVOS = ["ssedacion_complementaria_del__profundidad_maxima_asa_", "s1_sexo_", "s2_tipo_", "s2_atencion_", "s2_isquemia_por_torniquete_", "s3_o2_suplementario_sin_anestes_",
     "s4_hubo_cambio_de_tecnica_", "s4a_ventilacion_con_mascarilla_h_", "s4a_cormack_lehane_", "s4a_via_aerea_dificil_", "s4a_proteccion_ocular_y_de_punto_",
     "s4a_lesion_dental_o_de_mucosa_", "s4b_posicion_", "s4b_paciente_durante_la_puncion_", "s4b_abordaje_", "s4b_cateter_epidural_",
     "s4c_guia_", "s4c_paciente_durante_el_bloqueo_", "s4d_profundidad_maxima_asa_", "s7_sangrado_concordado_con_ciru_", "s8_reversion_farmacologica_",
@@ -18,7 +18,7 @@
     "s12_via_aerea_dificil_alerta_esc_", "s12_bloqueo_motor_o_sensitivo_re_", "s12_destino_", "s13_complicaciones_o_quejas_rela_",
     "s13_cefalea_postpuncion_", "s13_remision_completa_del_bloque_"];
   // En estos grupos "Ninguno" excluye a las demás opciones.
-  const NINGUNO = ["web_sed_via_aerea_ninguno", "s4b_eventos_ninguno", "s4c_eventos_ninguno", "s4d_via_aerea_ninguno", "s5_incidentes_accidentes_ninguno"];
+  const NINGUNO = ["ssedacion_complementaria_del__via_aerea_ninguno", "s4b_eventos_ninguno", "s4c_eventos_ninguno", "s4d_via_aerea_ninguno", "s5_incidentes_accidentes_ninguno"];
 
   // Subsecciones que se abren solas al marcar la técnica.
   const ABRE = {
@@ -271,7 +271,7 @@
       Object.entries(j.datos || {}).forEach(([n, v]) => set(n, v));
       ["s1_imc", "s2_total_min", "s7_balance_ml"].forEach((n) => { if (!g(n)) auto.add(n); });
       Object.entries(ABRE).forEach(([k, l]) => { if (l.some((n) => g(n) === true) && subs[k]) subs[k].open = true; });
-      [["4A", "s4a_"], ["4B", "s4b_"], ["4C", "s4c_"], ["4D", "s4d_"], ["SED", "web_sed_"]].forEach(([k, pre]) => { if (CAMPOS.some((n) => n.startsWith(pre) && g(n) && g(n) !== "")) subs[k].open = true; });
+      [["4A", "s4a_"], ["4B", "s4b_"], ["4C", "s4c_"], ["4D", "s4d_"], ["SED", "ssedacion_complementaria_del__"]].forEach(([k, pre]) => { if (CAMPOS.some((n) => n.startsWith(pre) && g(n) && g(n) !== "")) subs[k].open = true; });
       pintar(); aviso("Borrador abierto.");
     } catch (e) { aviso("No se pudo leer el archivo."); }
     ev.target.value = "";
