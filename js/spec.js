@@ -1481,6 +1481,83 @@ window.SPEC = [
  },
  {
   "t": "sub",
+  "title": "Sedación complementaria del bloqueo neuroaxial o periférico (llenar si aplica)",
+  "key": "SED",
+  "web": true
+ },
+ {
+  "t": "note",
+  "text": "Apartado de la página web: se incluye en la narrativa, pero el PDF rellenable no tiene estos campos."
+ },
+ {
+  "t": "row",
+  "fields": [
+   {
+    "k": "area",
+    "label": "Fármacos de sedación y analgesia con dosis (bolos o infusión)",
+    "w": 1,
+    "lines": 2,
+    "name": "web_sed_farmacos",
+    "web": true
+   }
+  ]
+ },
+ {
+  "t": "row",
+  "fields": [
+   {
+    "k": "checks",
+    "label": "Profundidad máxima (ASA)",
+    "w": 3.1,
+    "opts": [
+     {
+      "label": "Mínima",
+      "name": "web_sed_profundidad_minima",
+      "web": true
+     },
+     {
+      "label": "Moderada",
+      "name": "web_sed_profundidad_moderada",
+      "web": true
+     },
+     {
+      "label": "Profunda",
+      "name": "web_sed_profundidad_profunda",
+      "web": true
+     }
+    ]
+   },
+   {
+    "k": "checks",
+    "label": "Vía aérea",
+    "w": 2.9,
+    "opts": [
+     {
+      "label": "Ninguno",
+      "name": "web_sed_via_aerea_ninguno",
+      "web": true
+     },
+     {
+      "label": "Cánula oro/nasofaríngea",
+      "name": "web_sed_via_aerea_canula",
+      "web": true
+     },
+     {
+      "label": "Alto flujo",
+      "name": "web_sed_via_aerea_alto_flujo",
+      "web": true
+     },
+     {
+      "label": "Ventilación con mascarilla",
+      "name": "web_sed_via_aerea_mascarilla",
+      "web": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "t": "sub",
   "title": "4D. Cuidados anestésicos monitorizados (llenar si aplica)"
  },
  {

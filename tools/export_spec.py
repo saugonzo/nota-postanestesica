@@ -100,5 +100,22 @@ for el, names in recs:
     left = list(it) if k in ("row", "table") else []
     assert not left, (el, left)
 
+# Apartado solo de la página (no existe en el PDF): sedación complementaria de un bloqueo.
+# Según la ASA, "cuidados anestésicos monitorizados" (4D) es la técnica principal (local del médico que realiza
+# el procedimiento + sedación del anestesiólogo); la sedación que acompaña a un bloqueo es complementaria.
+SED = [
+    {"t": "sub", "title": "Sedación complementaria del bloqueo neuroaxial o periférico (llenar si aplica)", "key": "SED", "web": True},
+    {"t": "note", "text": "Apartado de la página web: se incluye en la narrativa, pero el PDF rellenable no tiene estos campos."},
+    {"t": "row", "fields": [{"k": "area", "label": "Fármacos de sedación y analgesia con dosis (bolos o infusión)", "w": 1, "lines": 2, "name": "web_sed_farmacos", "web": True}]},
+    {"t": "row", "fields": [
+        {"k": "checks", "label": "Profundidad máxima (ASA)", "w": 3.1, "opts": [{"label": o, "name": "web_sed_profundidad_" + n, "web": True} for o, n in
+                                                                           [("Mínima", "minima"), ("Moderada", "moderada"), ("Profunda", "profunda")]]},
+        {"k": "checks", "label": "Vía aérea", "w": 2.9, "opts": [{"label": o, "name": "web_sed_via_aerea_" + n, "web": True} for o, n in
+                                                            [("Ninguno", "ninguno"), ("Cánula oro/nasofaríngea", "canula"), ("Alto flujo", "alto_flujo"),
+                                                             ("Ventilación con mascarilla", "mascarilla")]]}]},
+]
+i = next(k for k, e in enumerate(res) if e["t"] == "sub" and e["title"].startswith("4D."))
+res[i:i] = SED
+
 json.dump(res, open(sys.argv[2], "w"), ensure_ascii=False, indent=1)
 print("elementos", len(res), "campos", sum(1 for t, n in log))

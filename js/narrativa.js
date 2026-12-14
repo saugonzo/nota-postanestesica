@@ -166,6 +166,7 @@
     const cGA = c("s4c_paciente_durante_el_bloqueo_anestesia_general");
     if (!bGA) P(p4b, "Anestesia neuroaxial");
     if (!cGA) P(p4c, "Bloqueo de nervio periférico, plexo o plano fascial");
+    P(parrafoSed(), "Sedación complementaria");
     P(p4d, "Cuidados anestésicos monitorizados");
     P(parrafo4A(), "Inducción y vía aérea");
     if (bGA) P(p4b, "Anestesia neuroaxial");
@@ -325,6 +326,18 @@
       if (ev.length) f.push("Eventos: " + y(ev) + (t("s4c_hora_y_conducta_ante_el_even") ? "; " + t("s4c_hora_y_conducta_ante_el_even") : ""));
       else if (t("s4c_hora_y_conducta_ante_el_even")) f.push("Evento, hora y conducta: " + t("s4c_hora_y_conducta_ante_el_even"));
       else if (c("s4c_eventos_ninguno")) f.push("Sin eventos durante el bloqueo");
+      return frases(...f);
+    }
+
+    function parrafoSed() {
+      const f = [];
+      if (t("web_sed_farmacos")) f.push("Se administra sedación complementaria con " + t("web_sed_farmacos").replace(/\s*\n+\s*/g, "; "));
+      const prof = pick([["web_sed_profundidad_minima", "mínima"], ["web_sed_profundidad_moderada", "moderada"], ["web_sed_profundidad_profunda", "profunda"]]);
+      if (prof.length) f.push("Profundidad máxima de sedación (ASA): " + prof.join("/"));
+      if (c("web_sed_via_aerea_ninguno")) f.push("Sin soporte de vía aérea");
+      const va = pick([["web_sed_via_aerea_canula", "cánula oro o nasofaríngea"], ["web_sed_via_aerea_alto_flujo", "oxígeno por puntas nasales de alto flujo"],
+        ["web_sed_via_aerea_mascarilla", "ventilación asistida con mascarilla"]]);
+      if (va.length) f.push("Soporte de vía aérea con " + y(va));
       return frases(...f);
     }
 

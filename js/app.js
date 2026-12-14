@@ -10,7 +10,7 @@
   window.CAMPOS = CAMPOS;
 
   // Grupos de casillas que solo admiten una opción (se comportan como opción única).
-  const EXCLUSIVOS = ["s1_sexo_", "s2_tipo_", "s2_atencion_", "s2_isquemia_por_torniquete_", "s3_o2_suplementario_sin_anestes_",
+  const EXCLUSIVOS = ["web_sed_profundidad_", "s1_sexo_", "s2_tipo_", "s2_atencion_", "s2_isquemia_por_torniquete_", "s3_o2_suplementario_sin_anestes_",
     "s4_hubo_cambio_de_tecnica_", "s4a_ventilacion_con_mascarilla_h_", "s4a_cormack_lehane_", "s4a_via_aerea_dificil_", "s4a_proteccion_ocular_y_de_punto_",
     "s4a_lesion_dental_o_de_mucosa_", "s4b_posicion_", "s4b_paciente_durante_la_puncion_", "s4b_abordaje_", "s4b_cateter_epidural_",
     "s4c_guia_", "s4c_paciente_durante_el_bloqueo_", "s4d_profundidad_maxima_asa_", "s7_sangrado_concordado_con_ciru_", "s8_reversion_farmacologica_",
@@ -18,14 +18,15 @@
     "s12_via_aerea_dificil_alerta_esc_", "s12_bloqueo_motor_o_sensitivo_re_", "s12_destino_", "s13_complicaciones_o_quejas_rela_",
     "s13_cefalea_postpuncion_", "s13_remision_completa_del_bloque_"];
   // En estos grupos "Ninguno" excluye a las demás opciones.
-  const NINGUNO = ["s4b_eventos_ninguno", "s4c_eventos_ninguno", "s4d_via_aerea_ninguno", "s5_incidentes_accidentes_ninguno"];
+  const NINGUNO = ["web_sed_via_aerea_ninguno", "s4b_eventos_ninguno", "s4c_eventos_ninguno", "s4d_via_aerea_ninguno", "s5_incidentes_accidentes_ninguno"];
 
   // Subsecciones que se abren solas al marcar la técnica.
   const ABRE = {
     "4A": ["s4_general_balanceada", "s4_general_endovenosa_total_tiva", "s4_general_inhalatoria", "s4_otras_combinada_general_regional", "s4d_profundidad_maxima_asa_anestesia_general_llene_4a"],
     "4B": ["s4_regional_neuroaxial_subaracnoidea", "s4_regional_neuroaxial_epidural", "s4_regional_neuroaxial_combinada_subaracnoidea_epid", "s4_regional_neuroaxial_caudal"],
     "4C": ["s4_otras_bloqueo_de_nervio_periferico"],
-    "4D": ["s4_otras_cuidados_anestesicos_monitor", "s4b_paciente_durante_la_puncion_sedacion_leve", "s4c_paciente_durante_el_bloqueo_sedacion_leve"],
+    "4D": ["s4_otras_cuidados_anestesicos_monitor"],
+    "SED": ["s4b_paciente_durante_la_puncion_sedacion_leve", "s4c_paciente_durante_el_bloqueo_sedacion_leve"],
     "Paro": ["s5_incidentes_accidentes_paro_cardiorrespiratorio"],
   };
 
@@ -53,20 +54,19 @@
       return;
     }
     if (it.t === "sub") {
-      const key = (it.title.match(/^(\d[A-D])\./) || [, it.title.startsWith("Paro") ? "Paro" : it.title])[1];
+      const key = it.key || (it.title.match(/^(\d[A-D])\./) || [, it.title.startsWith("Paro") ? "Paro" : it.title])[1];
       const d = el("details", { class: "sub" });
       d.append(el("summary", { text: it.title }));
       subBody = el("div", { class: "body" });
       d.append(subBody); secBody.append(d); subs[key] = d;
-      // Ayuda solo en la página (el PDF no cambia): la sedación que acompaña a un bloqueo se registra en 4D.
+      // Ayuda solo en la página: la sedación que acompaña a un bloqueo tiene su propio apartado.
       if (key === "4B" || key === "4C") {
-        const a = el("p", { class: "nota guia" }, "Si el bloqueo se acompañó de sedación, anote los fármacos, dosis y profundidad en ");
-        const b = el("button", { type: "button", class: "enlace", text: "4D. Cuidados anestésicos monitorizados" });
-        b.addEventListener("click", () => { subs["4D"].open = true; subs["4D"].scrollIntoView({ behavior: "smooth", block: "start" }); });
+        const a = el("p", { class: "nota guia" }, "Si el bloqueo se acompañó de sedación, anote fármacos, dosis y profundidad en ");
+        const b = el("button", { type: "button", class: "enlace", text: "Sedación complementaria" });
+        b.addEventListener("click", () => { subs.SED.open = true; subs.SED.scrollIntoView({ behavior: "smooth", block: "start" }); });
         a.append(b, ".");
         subBody.append(a);
       }
-      if (key === "4D") subBody.append(el("p", { class: "nota guia", text: "Úsela también para la sedación que acompaña a un bloqueo neuroaxial o periférico (fármacos y dosis, profundidad máxima y soporte de vía aérea). Se abre sola al marcar «Sedación leve» en 4B o 4C." }));
       return;
     }
     if (it.t === "note") { dest().append(el("p", { class: "nota", text: it.text })); return; }
@@ -271,7 +271,7 @@
       Object.entries(j.datos || {}).forEach(([n, v]) => set(n, v));
       ["s1_imc", "s2_total_min", "s7_balance_ml"].forEach((n) => { if (!g(n)) auto.add(n); });
       Object.entries(ABRE).forEach(([k, l]) => { if (l.some((n) => g(n) === true) && subs[k]) subs[k].open = true; });
-      ["4A", "4B", "4C", "4D"].forEach((k) => { const pre = "s" + k.toLowerCase() + "_"; if (CAMPOS.some((n) => n.startsWith(pre) && g(n) && g(n) !== "")) subs[k].open = true; });
+      [["4A", "s4a_"], ["4B", "s4b_"], ["4C", "s4c_"], ["4D", "s4d_"], ["SED", "web_sed_"]].forEach(([k, pre]) => { if (CAMPOS.some((n) => n.startsWith(pre) && g(n) && g(n) !== "")) subs[k].open = true; });
       pintar(); aviso("Borrador abierto.");
     } catch (e) { aviso("No se pudo leer el archivo."); }
     ev.target.value = "";
@@ -306,7 +306,7 @@
           f.getTextField(n).setText(limpio(v));
         } catch (e) { console.warn("Campo no llenado", n, e.message); }
       };
-      CAMPOS.forEach((n) => pon(n, g(n)));
+      CAMPOS.filter((n) => !n.startsWith("web_")).forEach((n) => pon(n, g(n)));
       // Identificación en las hojas de continuación (NOM-004 5.9)
       for (let p = 2; p <= 9; p++) {
         try { f.getTextField(`p${p}_nombre_del_paciente`).setText(limpio(g("s1_nombre_completo_del_paciente"))); } catch (e) { continue; }
