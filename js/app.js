@@ -25,7 +25,7 @@
     "4A": ["s4_general_balanceada", "s4_general_endovenosa_total_tiva", "s4_general_inhalatoria", "s4_otras_combinada_general_regional", "s4d_profundidad_maxima_asa_anestesia_general_llene_4a"],
     "4B": ["s4_regional_neuroaxial_subaracnoidea", "s4_regional_neuroaxial_epidural", "s4_regional_neuroaxial_combinada_subaracnoidea_epid", "s4_regional_neuroaxial_caudal"],
     "4C": ["s4_otras_bloqueo_de_nervio_periferico"],
-    "4D": ["s4_otras_cuidados_anestesicos_monitor"],
+    "4D": ["s4_otras_cuidados_anestesicos_monitor", "s4b_paciente_durante_la_puncion_sedacion_leve", "s4c_paciente_durante_el_bloqueo_sedacion_leve"],
     "Paro": ["s5_incidentes_accidentes_paro_cardiorrespiratorio"],
   };
 
@@ -58,6 +58,15 @@
       d.append(el("summary", { text: it.title }));
       subBody = el("div", { class: "body" });
       d.append(subBody); secBody.append(d); subs[key] = d;
+      // Ayuda solo en la página (el PDF no cambia): la sedación que acompaña a un bloqueo se registra en 4D.
+      if (key === "4B" || key === "4C") {
+        const a = el("p", { class: "nota guia" }, "Si el bloqueo se acompañó de sedación, anote los fármacos, dosis y profundidad en ");
+        const b = el("button", { type: "button", class: "enlace", text: "4D. Cuidados anestésicos monitorizados" });
+        b.addEventListener("click", () => { subs["4D"].open = true; subs["4D"].scrollIntoView({ behavior: "smooth", block: "start" }); });
+        a.append(b, ".");
+        subBody.append(a);
+      }
+      if (key === "4D") subBody.append(el("p", { class: "nota guia", text: "Úsela también para la sedación que acompaña a un bloqueo neuroaxial o periférico (fármacos y dosis, profundidad máxima y soporte de vía aérea). Se abre sola al marcar «Sedación leve» en 4B o 4C." }));
       return;
     }
     if (it.t === "note") { dest().append(el("p", { class: "nota", text: it.text })); return; }
