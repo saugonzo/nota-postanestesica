@@ -298,19 +298,21 @@
       const pdf = await PDFDocument.load(bytes);
       const f = pdf.getForm();
       const helv = await pdf.embedFont(StandardFonts.Helvetica);
+      // Letra de 7 pt como en el formato (sin esto, los recuadros de varios renglones salen con letra enorme)
+      const txt = (n, v) => { const tf = f.getTextField(n); tf.acroField.setDefaultAppearance("/Helv 7 Tf 0 g"); tf.setText(limpio(v)); };
       const pon = (n, v) => {
         try {
           if (TIPO[n] === "check") { if (v) f.getCheckBox(n).check(); return; }
           if (v === "") return;
           if (TIPO[n] === "select") { f.getDropdown(n).select(String(v)); return; }
-          f.getTextField(n).setText(limpio(v));
+          txt(n, v);
         } catch (e) { console.warn("Campo no llenado", n, e.message); }
       };
       CAMPOS.filter((n) => !n.startsWith("web_")).forEach((n) => pon(n, g(n)));
       // Identificación en las hojas de continuación (NOM-004 5.9)
       for (let p = 2; p <= 9; p++) {
-        try { f.getTextField(`p${p}_nombre_del_paciente`).setText(limpio(g("s1_nombre_completo_del_paciente"))); } catch (e) { continue; }
-        try { f.getTextField(`p${p}_no_de_expediente`).setText(limpio(g("s1_no_de_expediente"))); f.getTextField(`p${p}_fecha`).setText(limpio(g("s1_fecha_dd_mm_aaaa"))); } catch (e) { /* sin campo */ }
+        try { txt(`p${p}_nombre_del_paciente`, g("s1_nombre_completo_del_paciente")); } catch (e) { continue; }
+        try { txt(`p${p}_no_de_expediente`, g("s1_no_de_expediente")); txt(`p${p}_fecha`, g("s1_fecha_dd_mm_aaaa")); } catch (e) { /* sin campo */ }
       }
       f.updateFieldAppearances(helv);
       const out = await pdf.save({ updateFieldAppearances: false });
