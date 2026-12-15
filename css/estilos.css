@@ -83,3 +83,8 @@ button:disabled { opacity: .6; cursor: wait; }
   .narrativa { overflow: visible; padding: 0; font-size: 10pt; }
   .nb + .nb { break-before: page; border: 0; margin: 0; padding: 0; }
 }
+
+/* navegación entre páginas y partes del formulario */
+.top .nav { margin-top: 6px; }
+.top .nav a { color: #fff; font-weight: 600; }
+h2.parte { font-size: 1rem; color: var(--acc); margin: 18px 2px 8px; border-bottom: 2px solid var(--acc); padding-bottom: 3px; }

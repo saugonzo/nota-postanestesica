@@ -6,6 +6,8 @@ La nota de egreso de recuperación (sección 12) y la valoración de seguimiento
 
 **Regla de la narrativa:** solo aparece lo que se capturó. Si un campo, casilla o sección queda vacío, la frase o el párrafo se omite.
 
+La **valoración preanestésica** está en la subcarpeta [`valoracion-preanestesica/`](valoracion-preanestesica/) (misma página, mismo método; ver su README).
+
 ## Qué hace
 
 - Muestra todos los campos del PDF rellenable completo (`Nota_postanestesica_rellenable.pdf`), con los mismos nombres de campo.
