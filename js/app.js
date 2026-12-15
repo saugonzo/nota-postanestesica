@@ -332,6 +332,15 @@
   set("s1_fecha_dd_mm_aaaa", String(hoy.getDate()).padStart(2, "0") + "/" + String(hoy.getMonth() + 1).padStart(2, "0") + "/" + hoy.getFullYear());
   auto.add("s1_fecha_dd_mm_aaaa");
   $("s1_fecha_dd_mm_aaaa").addEventListener("input", () => auto.delete("s1_fecha_dd_mm_aaaa"));
+  // Datos que llegan de la valoración preanestésica (solo en esta pestaña; se borran al leerlos)
+  try {
+    const paso = sessionStorage.getItem("pasoValoracion");
+    if (paso) {
+      sessionStorage.removeItem("pasoValoracion");
+      Object.entries(JSON.parse(paso)).forEach(([n, v]) => { if (CAMPOS.includes(n)) set(n, v); });
+      setTimeout(() => aviso("Se trajeron los datos de la valoración preanestésica. Revíselos, sobre todo la cirugía realizada."), 300);
+    }
+  } catch (e) { /* sin datos */ }
   pintar();
   window._nota = { g, set, CAMPOS, TIPO, pintar };
 })();
