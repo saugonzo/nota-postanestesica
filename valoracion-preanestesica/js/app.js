@@ -256,6 +256,31 @@
     } finally { b.disabled = false; b.textContent = t0; }
   });
 
+  // Pasar a la nota postanestésica: los datos que se repiten viajan solo a la pestaña nueva
+  // (sessionStorage se copia a la pestaña que abre window.open y se borra al cerrarla; nada va a un servidor).
+  document.getElementById("btnPasar").addEventListener("click", () => {
+    calcular();
+    const d = {};
+    const pasa = (de, a) => { const v = g(de); if (v !== "" && v !== false) d[a || de] = v; };
+    ["s1_unidad_medica_hospital", "s1_nombre_completo_del_paciente", "s1_no_de_expediente", "s1_fecha_de_nacimiento", "s1_edad",
+      "s1_sexo_mujer", "s1_sexo_hombre", "s1_peso_kg", "s1_talla_cm", "s2_diagnostico_preoperatorio", "s2_cirujano_responsable",
+      "s2_posicion_quirurgica", "s2_tipo_programada", "s2_tipo_urgencia", "s2_atencion_hospitalizacion", "s2_atencion_ambulatoria"].forEach((n) => pasa(n));
+    pasa("s1_cama_si_aplica", "s1_cama");
+    pasa("s3_alergias_agente_y_tipo_de_re", "s1_alergias");
+    pasa("s2_cirugia_procedimiento_propue", "s2_cirugia_procedimiento_realiz");
+    // ASA de la valoración, salvo que haya cambiado en la valoración preinducción (se anota a mano)
+    if (!g("s13_estado_fisico_asa_cambia_si")) ["i", "ii", "iii", "iv", "v", "vi", "e"].forEach((k) => pasa("s8_estado_fisico_asa_" + k, "s2_estado_fisico_asa_" + k));
+    pasa("s13_ayuno_real_solidos_h", "s2_ayuno_h");
+    pasa("firma_anestesiolog_nombre_completo_2", "s2_anestesiologo_s_responsable_");
+    if (Object.keys(d).length) d.s2_documentos_integrados_al_exp_valoracion_preanestesica = true;
+    if (g("s11_evento_consentimiento_informado_esp")) d.s2_documentos_integrados_al_exp_consentimiento_informado_esp = true;
+    if (!d.s1_nombre_completo_del_paciente) return aviso("Anote al menos el nombre del paciente antes de pasar a la nota postanestésica.");
+    try { sessionStorage.setItem("pasoValoracion", JSON.stringify(d)); } catch (e) { return aviso("El navegador no permitió pasar los datos."); }
+    const w = window.open("../", "_blank");
+    setTimeout(() => { try { sessionStorage.removeItem("pasoValoracion"); } catch (e) { /* nada */ } }, 1500);
+    if (!w) aviso("El navegador bloqueó la pestaña nueva; permita ventanas emergentes para esta página.");
+  });
+
   window.addEventListener("beforeunload", (ev) => {
     if (CAMPOS.some((n) => g(n) !== "" && g(n) !== false && !auto.has(n))) { ev.preventDefault(); ev.returnValue = ""; }
   });

@@ -11,6 +11,7 @@ La valoración preinducción se redacta como nota aparte, solo si se llena.
 - Muestra todos los campos del PDF rellenable (`Valoracion_preanestesica_rellenable.pdf`), con los mismos nombres de campo.
 - Redacta la narrativa en vivo; la copia, la descarga como Word o la imprime (cada nota en hoja aparte).
 - Descarga el **PDF rellenable original ya llenado**, con nombre completo, fecha de nacimiento, expediente y fecha repetidos en la hoja de continuación (NOM-004 5.9; AESP 1).
+- **Pasar a nota postanestésica:** abre la nota postanestésica en otra pestaña con la identificación, el peso y la talla, las alergias, el diagnóstico, la cirugía propuesta (como cirugía realizada, para revisarla), el cirujano, el tipo de cirugía y atención, la posición, el ASA (salvo que haya cambiado en la preinducción), el ayuno real, el anestesiólogo que reevaluó y los documentos integrados. Los datos viajan solo en `sessionStorage` de la pestaña nueva y se borran en cuanto se leen.
 - Calcula el IMC. Las casillas de opción única se comportan como tales; "Ninguno" excluye a las demás opciones; la E del estado físico ASA se combina con I a VI.
 - Guarda y abre borradores como archivo en el equipo de quien los descarga.
 
